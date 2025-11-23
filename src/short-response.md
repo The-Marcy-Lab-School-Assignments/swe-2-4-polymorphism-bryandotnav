@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -25,7 +26,7 @@ class Shape {
 
 class Circle extends Shape {
   constructor(radius) {
-    super('circle');
+    super("circle");
     this.radius = radius;
   }
   getArea() {
@@ -35,7 +36,7 @@ class Circle extends Shape {
 
 class Square extends Shape {
   constructor(side) {
-    super('square');
+    super("square");
     this.side = side;
   }
   getArea() {
@@ -51,7 +52,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
----
+this is an example of polymorphism because every **subclass** overrides the `getArea` method to use for each subclass, in short this behaviors will behave different depending on where it is applied to.
 
 ## Prompt 2
 
@@ -62,27 +63,27 @@ class Media {
   constructor(title) {
     this.title = title;
   }
-  play() { 
-    return `Playing media: ${this.title}`; 
+  play() {
+    return `Playing media: ${this.title}`;
   }
 }
 
-class Song {
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
+  play() {
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -90,18 +91,10 @@ class Podcast {
 const playlist = [
   new Song("Thriller", "Michael Jackson"),
   new Podcast("CodeNewbie", "Saron Yitbarek"),
-  new Media("voice-memo.mp3")
+  new Media("voice-memo.mp3"),
 ];
 
-playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
-});
+playlist.forEach((item) => return Media.play());
 ```
 
 This code works, but it has some problems. Answer the following:
@@ -111,3 +104,9 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+For the changes I made, i had the `Song` and `Podcast` classes extend from `Media` to be able to use the same title variable and changed the `playSong` and `playPodcast` to just `play` so that I could simply just override the `play` method from `Media`. This is an example of **Polymorphism** as inheritance guarantees it.
+
+**Polymorphism** allows for the `playlist.forEach()` loop to be simplified to just one line of code as the loop will log the `play()` method for each instance created instead of checking and logging each individual method
+
+if you wanted to add a new `Video` class it there would not be much work to do, for the constrcutor you would add the creator of the video then for the `play()` method you would add `playing "${this.video}" created by "${this.creator}"`
