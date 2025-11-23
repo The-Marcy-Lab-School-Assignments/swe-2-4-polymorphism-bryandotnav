@@ -94,7 +94,7 @@ const playlist = [
   new Media("voice-memo.mp3"),
 ];
 
-playlist.forEach((item) => return Media.play());
+playlist.forEach((item) => console.log(Media.play()));
 ```
 
 This code works, but it has some problems. Answer the following:

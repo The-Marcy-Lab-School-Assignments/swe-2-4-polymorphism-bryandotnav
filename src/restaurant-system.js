@@ -47,15 +47,7 @@ class Beverage extends MenuItem {
 }
 
 const printDescriptions = (menu) => {
-  menu.forEach((item) => {
-    if (item instanceof Entree) {
-      console.log(item.getDescription());
-    } else if (item instanceof Dessert) {
-      console.log(item.getDescription());
-    } else {
-      console.log(item.getDescription());
-    }
-  });
+  menu.forEach((item) => console.log(item.getDescription()));
 };
 
 module.exports = {
